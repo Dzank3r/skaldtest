@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produkt | SKALD</title>
+    <meta name="description" content="Szczegóły produktu SKALD.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuring Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'skald-anthracite': '#1A1A1A',
+                        'skald-black': '#050505',
+                        'skald-gold': '#D4AF37',
+                        'skald-ivory': '#FFFFF0',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    class="min-h-screen bg-skald-anthracite font-sans text-skald-ivory selection:bg-skald-gold selection:text-skald-black antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-transparent bg-transparent py-6">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="relative z-10 block">
+                <div id="logo-container" class="relative transition-all duration-500 w-32">
+                    <img src="./skald_logo.png" alt="SKALD Logo" class="object-contain w-full h-auto">
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-12">
+                <a href="collections.html"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Kolekcje</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Filozofia
+                    Składu</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Dla
+                    Profesjonalistów</a>
+            </nav>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-6 text-skald-gold">
+                <button class="hover:text-skald-ivory transition-colors duration-300">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button class="hover:text-skald-ivory transition-colors duration-300 relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden hover:text-skald-ivory transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Content -->
+    <main id="product-main" class="pt-32 pb-20 container mx-auto px-6 opacity-0 transition-opacity duration-500">
+        <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+
+            <!-- Left: Product Image -->
+            <div class="w-full lg:w-1/2 relative group">
+                <!-- Decorative elements -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-skald-anthracite to-transparent opacity-50 z-0">
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] bg-skald-gold/5 blur-[100px] rounded-full z-0">
+                </div>
+
+                <div
+                    class="relative z-10 aspect-[3/4] max-w-lg mx-auto transform transition-transform duration-700 ease-in-out group-hover:scale-105">
+                    <img id="product-image" src="" alt="" class="object-contain drop-shadow-2xl w-full h-full">
+                </div>
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="w-full lg:w-1/2 space-y-10">
+
+                <!-- Header Info -->
+                <div class="space-y-4 border-b border-white/10 pb-8">
+                    <h1 id="product-name" class="font-serif text-5xl lg:text-6xl text-skald-gold leading-tight"></h1>
+                    <p id="product-subtitle" class="text-white/60 text-sm tracking-[0.2em] uppercase font-medium"></p>
+                    <p id="product-description" class="text-xl leading-relaxed text-skald-ivory/80 font-light max-w-md">
+                    </p>
+
+                    <div class="pt-4 flex items-baseline gap-4">
+                        <span id="product-price" class="text-3xl font-light"></span>
+                        <span class="text-sm text-white/40">| 12kg</span>
+                    </div>
+
+                    <button
+                        class="mt-6 w-full sm:w-auto px-12 py-4 bg-skald-gold text-skald-black hover:bg-white transition-colors duration-300 uppercase tracking-widest text-sm font-bold shadow-lg shadow-skald-gold/20">
+                        Dodaj do koszyka
+                    </button>
+                </div>
+
+                <!-- Analysis Section -->
+                <div class="space-y-6">
+                    <h3 class="text-sm tracking-widest uppercase text-white/50 mb-6">Analiza Bio-Dostępności</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Circle Chart -->
+                        <div class="flex items-center gap-5">
+                            <div class="relative w-20 h-20 flex-shrink-0">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                    <path class="text-white/10"
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        fill="none" stroke="currentColor" stroke-width="2" />
+                                    <!-- Dynamic stroke-dasharray needed here -->
+                                    <path id="protein-chart"
+                                        class="text-skald-gold drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]"
+                                        stroke-dasharray="0, 100"
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        fill="none" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                                <div id="protein-value"
+                                    class="absolute inset-0 flex items-center justify-center text-sm font-bold text-skald-ivory">
+                                    0%
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-skald-gold font-serif text-lg">Białka Zwierzęcego</p>
+                                <p class="text-xs text-white/50">0% Zbóż Technicznych</p>
+                            </div>
+                        </div>
+
+                        <!-- Line Chart / Ratio -->
+                        <div class="flex flex-col justify-center gap-2">
+                            <div class="flex justify-between items-end">
+                                <span className="text-xs text-white/50 uppercase tracking-wider">Kwasy Tłuszczowe</span>
+                            </div>
+                            <div class="relative h-12 w-full flex items-end gap-1">
+                                <div class="w-1/6 h-[30%] bg-white/10 rounded-t-sm"></div>
+                                <div class="w-1/6 h-[50%] bg-white/10 rounded-t-sm"></div>
+                                <div
+                                    class="w-1/6 h-[80%] bg-skald-gold shadow-[0_0_10px_rgba(212,175,55,0.5)] rounded-t-sm">
+                                </div>
+                                <div class="w-1/6 h-[60%] bg-white/10 rounded-t-sm"></div>
+                                <div class="w-1/6 h-[40%] bg-white/10 rounded-t-sm"></div>
+                                <div class="w-1/6 h-[20%] bg-white/10 rounded-t-sm"></div>
+                            </div>
+                            <p class="text-xs text-right text-skald-gold mt-1">Optimal Ratio Omega 3:6</p>
+                        </div>
+                    </div>
+
+                    <!-- Icons row -->
+                    <div class="pt-6 flex gap-8 border-t border-white/10">
+                        <div class="flex items-center gap-3 text-white/60">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-skald-gold"></i>
+                            <span class="text-xs uppercase tracking-wider">Certyfikat ISO</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-white/60">
+                            <i data-lucide="leaf" class="w-5 h-5 text-skald-gold"></i>
+                            <span class="text-xs uppercase tracking-wider">100% Natura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-center text-white/20 text-sm border-t border-white/5 mt-auto">
+        &copy; 2024 SKALD. Luksus dla Twojego pupila.
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-skald-black/95 backdrop-blur-md z-[60] flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-skald-gold p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="collections.html"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Kolekcje</a>
+        <a href="#"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Filozofia</a>
+        <a href="#"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Dla
+            Profesjonalistów</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('pointer-events-none');
+            if (isClosed) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                document.body.classList.add('overflow-hidden'); // Prevent scrolling
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+
+        // Data Definition
+        const products = {
+            "skald-prime": {
+                name: "SKALD PRIME",
+                subtitle: "Wołowina • Płatki Owsiane • Algi",
+                price: "189 PLN",
+                description: "Kompletna karma dla psów dorosłych o wysokim zapotrzebowaniu energetycznym. Formuła Ultra-Premium stworzona z myślą o psach pracujących i aktywnych.",
+                image: "./produkt1.jpg",
+                stats: {
+                    protein: 88,
+                    omega: "Idealny Balans"
+                }
+            },
+            "skald-balance": {
+                name: "SKALD BALANCE",
+                subtitle: "Indyk • Bataty • Siemię Lniane",
+                price: "169 PLN",
+                description: "Hipoalergiczna formuła dla psów z wrażliwym układem pokarmowym. Delikatne białko indyka w połączeniu z kojącym działaniem siemienia lnianego.",
+                image: "./produkt2.jpg",
+                stats: {
+                    protein: 82,
+                    omega: "Wsparcie Skóry"
+                }
+            },
+            "skald-vital": {
+                name: "SKALD VITAL",
+                subtitle: "Łosoś • Warzywa • Olej z Ryb",
+                price: "199 PLN",
+                description: "Bogata w kwasy omega formuła wspierająca witalność i sierść. Doskonały wybór dla psów wymagających wsparcia dermatologicznego.",
+                image: "./produkt3.jpg",
+                stats: {
+                    protein: 85,
+                    omega: "Lśniąca Sierść"
+                }
+            }
+        };
+
+        // Header Logic
+        const header = document.getElementById('main-header');
+        const logoContainer = document.getElementById('logo-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.remove('bg-transparent', 'py-6');
+                header.classList.add('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.remove('w-32');
+                logoContainer.classList.add('w-24');
+            } else {
+                header.classList.add('bg-transparent', 'py-6');
+                header.classList.remove('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.add('w-32');
+                logoContainer.classList.remove('w-24');
+            }
+        });
+
+        // Initialize Product Data
+        function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            // Find product data (default to prime if not found or invalid)
+            let product = products[productId];
+            if (!product) {
+                // If product not found, maybe redirect to collections or show Alert
+                // For this simple version, let's just default to first one or show error
+                if (!productId) {
+                    product = products["skald-prime"]; // Default
+                } else {
+                    document.getElementById('product-main').innerHTML = '<div class="text-center py-32"><h1 class="text-4xl text-skald-gold">Produkt nie znaleziony</h1><a href="collections.html" class="text-skald-ivory underline mt-4 block">Wróć do kolekcji</a></div>';
+                    document.getElementById('product-main').classList.remove('opacity-0');
+                    return;
+                }
+            }
+
+            // Populate DOM
+            document.title = `${product.name} | SKALD`;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-subtitle').textContent = product.subtitle;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-price').textContent = product.price;
+
+            const imgEl = document.getElementById('product-image');
+            imgEl.src = product.image;
+            imgEl.alt = product.name;
+
+            // Chart
+            const proteinVal = product.stats.protein;
+            document.getElementById('protein-value').textContent = `${proteinVal}%`;
+            document.getElementById('protein-chart').setAttribute('stroke-dasharray', `${proteinVal}, 100`);
+
+            // Reveal content
+            document.getElementById('product-main').classList.remove('opacity-0');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadProduct);
+
+    </script>
+</body>
+
+</html>

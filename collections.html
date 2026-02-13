@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolekcje | SKALD</title>
+    <meta name="description" content="Poznaj gamę produktów SKALD stworzonych z myślą o doskonałości.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuring Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'skald-anthracite': '#1A1A1A',
+                        'skald-black': '#050505',
+                        'skald-gold': '#D4AF37',
+                        'skald-ivory': '#FFFFF0',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    class="min-h-screen bg-skald-anthracite font-sans text-skald-ivory selection:bg-skald-gold selection:text-skald-black antialiased">
+
+    <!-- Header -->
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-transparent bg-transparent py-6">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="relative z-10 block">
+                <div id="logo-container" class="relative transition-all duration-500 w-32">
+                    <img src="./skald_logo.png" alt="SKALD Logo" class="object-contain w-full h-auto">
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-12">
+                <a href="collections.html"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-gold font-normal hover:text-skald-gold transition-colors duration-300">Kolekcje</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Filozofia
+                    Składu</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Dla
+                    Profesjonalistów</a>
+            </nav>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-6 text-skald-gold">
+                <button class="hover:text-skald-ivory transition-colors duration-300">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button class="hover:text-skald-ivory transition-colors duration-300 relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden hover:text-skald-ivory transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-12">
+        <div class="text-center container mx-auto px-6 mb-12">
+            <h1 class="font-serif text-5xl text-skald-ivory mb-6">Nasze Kolekcje</h1>
+            <p class="text-skald-ivory/70 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                Poznaj gamę produktów stworzonych z myślą o doskonałości.
+                Każda formuła to wynik lat badań nad bio-dostępnością i witalnością psów pracujących.
+            </p>
+            <div class="w-24 h-1 bg-skald-gold mx-auto mt-8 opacity-60"></div>
+        </div>
+
+        <section class="py-12 bg-gradient-to-b from-skald-black to-skald-anthracite text-skald-ivory">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Product 1 -->
+                    <a href="product.html?id=skald-prime"
+                        class="block h-full group max-w-[320px] mx-auto md:max-w-none">
+                        <div
+                            class="relative cursor-pointer overflow-hidden rounded-sm bg-skald-anthracite/50 border border-white/5 hover:border-skald-gold/30 transition-all duration-500 h-full">
+
+                            <!-- Image Container -->
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="./produkt1.jpg" alt="SKALD PRIME"
+                                    class="object-cover w-full h-full transition-transform duration-700 ease-in-out group-hover:scale-110">
+
+                                <!-- Overlay on Hover -->
+                                <div
+                                    class="hidden md:flex absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 items-center justify-center p-8 text-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 space-y-6">
+                                        <!-- Description -->
+                                        <div>
+                                            <p class="font-serif text-lg italic leading-relaxed text-skald-ivory/90">
+                                                &quot;Esencja pierwotnej siły. Dedykowana psom pracującym, by
+                                                maksymalizować ich potencjał mięśniowy i wytrzymałość.&quot;
+                                            </p>
+                                            <div class="w-12 h-[1px] bg-skald-gold/50 mx-auto mt-6"></div>
+                                        </div>
+
+                                        <!-- Ingredients -->
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Główne Składniki</p>
+                                            <p class="font-light text-sm text-skald-ivory/70 mb-4">Wołowina 85% • Płatki
+                                                Owsiane • Algi</p>
+                                        </div>
+
+                                        <!-- Target Audience -->
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Przeznaczenie</p>
+                                            <p class="font-light text-sm text-skald-ivory/70">Psy Pracujące • Sportowe
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Info -->
+                            <div class="p-6 text-center space-y-2 bg-skald-black/80 relative z-10">
+                                <h3
+                                    class="font-serif text-xl tracking-wider group-hover:text-skald-gold transition-colors duration-300">
+                                    SKALD PRIME
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">189 PLN</p>
+                            </div>
+                            <!-- Mobile Details -->
+                            <div
+                                class="md:hidden px-8 py-6 text-center space-y-4 bg-skald-black/80 border-t border-white/5">
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Główne Składniki</p>
+                                    <p class="text-xs text-skald-ivory/70">Wołowina 85% • Płatki Owsiane • Algi</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Przeznaczenie</p>
+                                    <p class="text-xs text-skald-ivory/70">Psy Pracujące • Sportowe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Product 2 -->
+                    <a href="product.html?id=skald-balance"
+                        class="block h-full group max-w-[320px] mx-auto md:max-w-none">
+                        <div
+                            class="relative cursor-pointer overflow-hidden rounded-sm bg-skald-anthracite/50 border border-white/5 hover:border-skald-gold/30 transition-all duration-500 h-full">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="./produkt2.jpg" alt="SKALD BALANCE"
+                                    class="object-cover w-full h-full transition-transform duration-700 ease-in-out group-hover:scale-110">
+                                <div
+                                    class="hidden md:flex absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 items-center justify-center p-8 text-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 space-y-6">
+                                        <div>
+                                            <p class="font-serif text-lg italic leading-relaxed text-skald-ivory/90">
+                                                &quot;Holistyczna równowaga. Kojąca formuła dla wrażliwych żołądków,
+                                                przywracająca harmonię trawienną i spokój ducha.&quot;
+                                            </p>
+                                            <div class="w-12 h-[1px] bg-skald-gold/50 mx-auto mt-6"></div>
+                                        </div>
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Główne Składniki</p>
+                                            <p class="font-light text-sm text-skald-ivory/70 mb-4">Indyk 70% • Bataty •
+                                                Siemię Lniane</p>
+                                        </div>
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Przeznaczenie</p>
+                                            <p class="font-light text-sm text-skald-ivory/70">Wrażliwe Trawienie •
+                                                Alergicy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 text-center space-y-2 bg-skald-black/80 relative z-10">
+                                <h3
+                                    class="font-serif text-xl tracking-wider group-hover:text-skald-gold transition-colors duration-300">
+                                    SKALD BALANCE
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">169 PLN</p>
+                            </div>
+                            <!-- Mobile Details -->
+                            <div
+                                class="md:hidden px-8 py-6 text-center space-y-4 bg-skald-black/80 border-t border-white/5">
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Główne Składniki</p>
+                                    <p class="text-xs text-skald-ivory/70">Indyk 70% • Bataty • Siemię Lniane</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Przeznaczenie</p>
+                                    <p class="text-xs text-skald-ivory/70">Wrażliwe Trawienie • Alergicy</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Product 3 -->
+                    <a href="product.html?id=skald-vital"
+                        class="block h-full group max-w-[320px] mx-auto md:max-w-none">
+                        <div
+                            class="relative cursor-pointer overflow-hidden rounded-sm bg-skald-anthracite/50 border border-white/5 hover:border-skald-gold/30 transition-all duration-500 h-full">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="./produkt3.jpg" alt="SKALD VITAL"
+                                    class="object-cover w-full h-full transition-transform duration-700 ease-in-out group-hover:scale-110">
+                                <div
+                                    class="hidden md:flex absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 items-center justify-center p-8 text-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 space-y-6">
+                                        <div>
+                                            <p class="font-serif text-lg italic leading-relaxed text-skald-ivory/90">
+                                                &quot;Źródło wiecznej młodości. Skoncentrowana dawka witalności
+                                                wspierająca stawy, serce i nienaganną kondycję sierści.&quot;
+                                            </p>
+                                            <div class="w-12 h-[1px] bg-skald-gold/50 mx-auto mt-6"></div>
+                                        </div>
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Główne Składniki</p>
+                                            <p class="font-light text-sm text-skald-ivory/70 mb-4">Łosoś 60% • Warzywa •
+                                                Olej z Ryb</p>
+                                        </div>
+                                        <div>
+                                            <p
+                                                class="text-skald-gold text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+                                                Przeznaczenie</p>
+                                            <p class="font-light text-sm text-skald-ivory/70">Seniorzy • Wsparcie Stawów
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 text-center space-y-2 bg-skald-black/80 relative z-10">
+                                <h3
+                                    class="font-serif text-xl tracking-wider group-hover:text-skald-gold transition-colors duration-300">
+                                    SKALD VITAL
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">199 PLN</p>
+                            </div>
+                            <!-- Mobile Details -->
+                            <div
+                                class="md:hidden px-8 py-6 text-center space-y-4 bg-skald-black/80 border-t border-white/5">
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Główne Składniki</p>
+                                    <p class="text-xs text-skald-ivory/70">Łosoś 60% • Warzywa • Olej z Ryb</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-skald-gold tracking-widest uppercase mb-1 font-bold">
+                                        Przeznaczenie</p>
+                                    <p class="text-xs text-skald-ivory/70">Seniorzy • Wsparcie Stawów</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-center text-white/20 text-sm border-t border-white/5">
+        &copy; 2024 SKALD. Luksus dla Twojego pupila.
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-skald-black/95 backdrop-blur-md z-[60] flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-skald-gold p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="collections.html"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Kolekcje</a>
+        <a href="#"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Filozofia</a>
+        <a href="#"
+            class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Dla
+            Profesjonalistów</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('pointer-events-none');
+            if (isClosed) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                document.body.classList.add('overflow-hidden'); // Prevent scrolling
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+
+        // Sticky Header Logic (Same as index.html)
+        const header = document.getElementById('main-header');
+        const logoContainer = document.getElementById('logo-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.remove('bg-transparent', 'py-6');
+                header.classList.add('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.remove('w-32');
+                logoContainer.classList.add('w-24');
+            } else {
+                header.classList.add('bg-transparent', 'py-6');
+                header.classList.remove('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.add('w-32');
+                logoContainer.classList.remove('w-24');
+            }
+        });
+    </script>
+</body>
+
+</html>

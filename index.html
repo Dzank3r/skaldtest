@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKALD | Absolutna definicja żywienia</title>
+    <meta name="description" content="Luksusowe żywienie dla profesjonalistów.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuring Tailwind with custom colors and fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'skald-anthracite': '#1A1A1A',
+                        'skald-black': '#050505',
+                        'skald-gold': '#D4AF37',
+                        'skald-ivory': '#FFFFF0',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons (SVGs will be used directly or a script if needed, but for simplicity I'll use inline SVGs where possible or standard icons) -->
+    <!-- Ideally, without a builder, we can't import Lucide easily as React components. I will use a script to replace icons or use SVG strings. -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CustomScrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen bg-skald-anthracite font-sans text-skald-ivory selection:bg-skald-gold selection:text-skald-black antialiased">
+
+    <!-- Header -->
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-transparent bg-transparent py-6">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="relative z-10 block">
+                <div id="logo-container" class="relative transition-all duration-500 w-32">
+                    <img src="./skald_logo.png" alt="SKALD Logo" class="object-contain w-full h-auto">
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-12">
+                <a href="collections.html"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Kolekcje</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Filozofia
+                    Składu</a>
+                <a href="#"
+                    class="text-sm uppercase tracking-[0.2em] text-skald-ivory/80 hover:text-skald-gold transition-colors duration-300 font-light">Dla
+                    Profesjonalistów</a>
+            </nav>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-6 text-skald-gold">
+                <button class="hover:text-skald-ivory transition-colors duration-300">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button class="hover:text-skald-ivory transition-colors duration-300 relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden hover:text-skald-ivory transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-screen overflow-hidden bg-[#050A14]">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="./hero_dog.jpg" alt="SKALD Hero Background - Greyhound running"
+                class="object-cover w-full h-full">
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050A14] via-transparent to-[#050A14] opacity-40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050A14] via-transparent to-transparent opacity-60">
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20">
+            <div id="hero-content"
+                class="space-y-6 max-w-4xl mx-auto opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-500">
+                <!-- Central Logo/Brand -->
+                <div class="mb-4">
+                    <h2 class="font-serif text-5xl md:text-6xl text-skald-gold tracking-widest uppercase">SKALD</h2>
+                </div>
+
+                <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-skald-ivory leading-tight drop-shadow-lg">
+                    SKALD. Kiedy doskonałość <br class="hidden md:block" />
+                    jest jedynym wyborem.
+                </h1>
+
+                <div class="pt-8">
+                    <a href="collections.html">
+                        <button
+                            class="px-10 py-4 bg-skald-gold text-skald-black uppercase tracking-[0.15em] font-bold text-sm hover:bg-white transition-colors duration-300 shadow-lg shadow-black/50 hover:scale-105 active:scale-95 transform">
+                            Odkryj Kolekcję
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-pulse">
+            <div class="w-[1px] h-16 bg-gradient-to-b from-skald-gold to-transparent opacity-70"></div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section id="collections" class="py-24 bg-skald-anthracite relative border-b border-white/5">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl text-skald-ivory mb-2">Bestsellery</h2>
+                    <div class="w-16 h-1 bg-skald-gold opacity-60"></div>
+                </div>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="relative group">
+                <!-- Left Arrow -->
+                <button onclick="scrollCarousel(-1)"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 z-20 p-3 rounded-full bg-skald-black/50 backdrop-blur-sm border border-skald-gold/30 text-skald-gold hover:bg-skald-gold hover:text-black transition-all duration-500 opacity-60 hover:opacity-100">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Right Arrow -->
+                <button onclick="scrollCarousel(1)"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 z-20 p-3 rounded-full bg-skald-black/50 backdrop-blur-sm border border-skald-gold/30 text-skald-gold hover:bg-skald-gold hover:text-black transition-all duration-500 opacity-60 hover:opacity-100">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Carousel Window -->
+                <div id="carousel"
+                    class="flex overflow-x-auto space-x-6 py-4 no-scrollbar scroll-smooth snap-x snap-mandatory">
+                    <!-- Product Card 1 -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-prime" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Bestseller
+                                </div>
+                                <img src="./produkt1.jpg" alt="SKALD PRIME"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+
+                                <!-- Add to Cart Overlay -->
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD PRIME')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD PRIME
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">189 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-balance" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Nowość
+                                </div>
+                                <img src="./produkt2.jpg" alt="SKALD BALANCE"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD BALANCE')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD BALANCE
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">169 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-vital" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Polecane
+                                </div>
+                                <img src="./produkt3.jpg" alt="SKALD VITAL"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD VITAL')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD VITAL
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">199 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Product Card 4 (Duplicate of 1) -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-prime" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Bestseller
+                                </div>
+                                <img src="./produkt1.jpg" alt="SKALD PRIME"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+
+                                <!-- Add to Cart Overlay -->
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD PRIME')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD PRIME
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">189 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Product Card 5 (Duplicate of 2) -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-balance" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Nowość
+                                </div>
+                                <img src="./produkt2.jpg" alt="SKALD BALANCE"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD BALANCE')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD BALANCE
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">169 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Product Card 6 (Duplicate of 3) -->
+                    <div class="min-w-[280px] md:min-w-[320px] group/card relative snap-start">
+                        <a href="product.html?id=skald-vital" class="block h-full">
+                            <div class="relative h-[380px] w-full overflow-hidden rounded-sm mb-4 bg-skald-black">
+                                <div
+                                    class="absolute top-4 left-4 z-10 bg-skald-gold/90 text-skald-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
+                                    Polecane
+                                </div>
+                                <img src="./produkt3.jpg" alt="SKALD VITAL"
+                                    class="object-cover w-full h-full transition-transform duration-700 group-hover/card:scale-110">
+                                <div
+                                    class="absolute inset-0 bg-skald-black/40 opacity-0 group-hover/card:opacity-100 transition-all duration-300 flex flex-col justify-end pb-8 items-center backdrop-blur-[2px]">
+                                    <div
+                                        class="transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300 flex flex-row items-center gap-3">
+                                        <!-- Quantity Selector -->
+                                        <div class="flex items-center space-x-3 bg-black/80 border border-skald-gold/30 rounded-sm px-3 py-2 text-skald-ivory h-10"
+                                            onclick="event.preventDefault(); event.stopPropagation();">
+                                            <button onclick="adjustQuantity(event, this, -1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                            </button>
+                                            <span class="font-serif text-sm w-4 text-center quantity-display">1</span>
+                                            <button onclick="adjustQuantity(event, this, 1)"
+                                                class="p-1 hover:text-skald-gold transition-colors">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+
+                                        <button onclick="addToCart(event, 'SKALD VITAL')"
+                                            class="bg-skald-gold text-skald-black px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors flex items-center gap-2 h-10 shadow-lg shadow-black/50">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                            Do Koszyka
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left py-2">
+                                <h3
+                                    class="font-serif text-lg text-skald-ivory mb-1 group-hover/card:text-skald-gold transition-colors duration-300">
+                                    SKALD VITAL
+                                </h3>
+                                <p class="text-skald-gold font-light tracking-wide text-sm">199 PLN</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-center text-white/20 text-sm">
+        &copy; 2024 SKALD. Luksus dla Twojego pupila.
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-skald-black/95 backdrop-blur-md z-[60] flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-skald-gold p-2">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="collections.html"
+                class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Kolekcje</a>
+            <a href="#"
+                class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Filozofia</a>
+            <a href="#"
+                class="text-2xl font-serif text-skald-ivory hover:text-skald-gold transition-colors tracking-widest uppercase">Dla
+                Profesjonalistów</a>
+        </div>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('pointer-events-none');
+            if (isClosed) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                document.body.classList.add('overflow-hidden'); // Prevent scrolling
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+
+        // Sticky Header Logic
+        const header = document.getElementById('main-header');
+        const logoContainer = document.getElementById('logo-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.remove('bg-transparent', 'py-6');
+                header.classList.add('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.remove('w-32');
+                logoContainer.classList.add('w-24');
+            } else {
+                header.classList.add('bg-transparent', 'py-6');
+                header.classList.remove('bg-skald-anthracite/80', 'backdrop-blur-md', 'py-2', 'border-skald-gold/20');
+                logoContainer.classList.add('w-32');
+                logoContainer.classList.remove('w-24');
+            }
+        });
+
+        // Hero Animation (Simple fade-in on load)
+        window.addEventListener('load', () => {
+            const heroContent = document.getElementById('hero-content');
+            heroContent.classList.remove('opacity-0', 'translate-y-8');
+            heroContent.classList.add('opacity-100', 'translate-y-0');
+        });
+
+        // Carousel Logic
+        function scrollCarousel(direction) {
+            const container = document.getElementById('carousel');
+            const scrollAmount = 350; // Approximate card width + gap
+            container.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        function adjustQuantity(event, btn, change) {
+            event.preventDefault();
+            event.stopPropagation();
+            const span = btn.parentNode.querySelector('.quantity-display');
+            let val = parseInt(span.textContent);
+            val = Math.max(1, val + change);
+            span.textContent = val;
+        }
+
+        function addToCart(event, productName) {
+            event.preventDefault();
+            event.stopPropagation();
+            // Try to find quantity in the sibling container
+            const btn = event.currentTarget;
+            const quantityContainer = btn.parentNode.querySelector('.quantity-display');
+            const quantity = quantityContainer ? quantityContainer.textContent : 1;
+
+            alert(`Dodano do koszyka: ${productName} (Ilość: ${quantity})`);
+        }
+    </script>
+</body>
+
+</html>
